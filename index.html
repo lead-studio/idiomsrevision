@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idiom Master - 3 Stages</title>
+    <style>
+        :root {
+            --neon-pink: #ff0080;
+            --neon-purple: #7928ca;
+            --neon-blue: #00d2ff;
+            --neon-green: #00ffcc;
+            --bg-dark: #0f0c29;
+            --card-bg: rgba(25, 20, 45, 0.95);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 10px 50px rgba(121, 40, 202, 0.5), 
+                        0 0 40px rgba(0, 210, 255, 0.3),
+                        inset 0 0 25px rgba(255, 0, 128, 0.2);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple), var(--neon-blue), var(--neon-green), var(--neon-pink));
+            background-size: 400% 400%;
+            border-radius: 26px;
+            z-index: -1;
+            animation: gradientShift 12s ease infinite;
+            filter: blur(6px);
+            opacity: 0.75;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 0 18px rgba(121, 40, 202, 0.6);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5aefb;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Stage Tabs */
+        .stage-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stage-tab {
+            padding: 12px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            background: rgba(60, 45, 95, 0.6);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #e0d6ff;
+            backdrop-filter: blur(5px);
+        }
+
+        .stage-tab:hover {
+            border-color: var(--neon-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .stage-tab.active {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(121, 40, 202, 0.6);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 25px;
+            background: rgba(40, 30, 70, 0.6);
+            padding: 10px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(121, 40, 202, 0.4);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #d4c5ff;
+            font-weight: 600;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* Content Area */
+        .content-area {
+            min-height: 400px;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(40, 30, 70, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(121, 40, 202, 0.5);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        /* Stage 1: Definition Styles */
+        .def-box {
+            background: rgba(60, 45, 95, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: #f5eeff;
+            border-left: 4px solid var(--neon-blue);
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        /* Stage 2: Gap Fill Styles */
+        .sentence-box {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px dashed var(--neon-purple);
+        }
+
+        .gap {
+            display: inline-block;
+            min-width: 150px;
+            border-bottom: 3px solid var(--neon-green);
+            color: var(--neon-green);
+            font-weight: bold;
+            padding: 0 10px;
+            text-align: center;
+        }
+
+        .help-btn {
+            background: transparent;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .help-btn:hover {
+            background: rgba(0, 255, 204, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+        }
+
+        .help-content {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 255, 204, 0.1);
+            border-radius: 10px;
+            color: #d1fff5;
+            display: none;
+            font-size: 0.95rem;
+            border: 1px solid rgba(0, 255, 204, 0.3);
+        }
+
+        /* Stage 3: Speaking Styles */
+        .speaking-prompt {
+            font-size: 1.5rem;
+            text-align: center;
+            line-height: 1.5;
+            color: #fff;
+            margin: 40px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 128, 0.1), rgba(121, 40, 202, 0.1));
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 128, 0.3);
+        }
+
+        .speaking-target {
+            display: block;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 18px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(70, 55, 110, 0.8), rgba(45, 35, 85, 0.9));
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--neon-blue);
+            background: rgba(70, 55, 110, 1);
+            transform: translateX(5px);
+            box-shadow: -5px 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #00b09b, #96c93d) !important;
+            border-color: #00ffcc !important;
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #cb2d3e, #ef473a) !important;
+            border-color: #ff6b8b !important;
+            opacity: 0.7;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.6;
+            transform: none !important;
+        }
+
+        /* Navigation */
+        .nav-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 0, 128, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 128, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Feedback */
+        .feedback-msg {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 1.5em;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .feedback-success { color: var(--neon-green); }
+        .feedback-error { color: #ff6b8b; }
+
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .stage-tabs { gap: 5px; }
+            .stage-tab { padding: 10px 15px; font-size: 0.9rem; }
+            .sentence-box { font-size: 1.1rem; padding: 15px; }
+            .nav-group { flex-direction: column; }
+            .btn { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ Idiom Master ✨</h1>
+    <p class="subtitle">Advanced Vocabulary & Speaking Practice</p>
+    
+    <!-- Stage Navigation -->
+    <div class="stage-tabs">
+        <button class="stage-tab active" onclick="switchStage(0)">📖 Stage 1: Definitions</button>
+        <button class="stage-tab" onclick="switchStage(1)">🧩 Stage 2: Gap Fill</button>
+        <button class="stage-tab" onclick="switchStage(2)">🗣️ Stage 3: Speaking</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-container">
+        <div class="progress-header">
+            <span id="stageName">Stage 1</span>
+            <span id="progressText">1 / 30</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div class="content-area" id="mainContent">
+        <!-- Content injected via JS -->
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-group">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevItem()" disabled>← Previous</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextItem()" disabled>Next →</button>
+    </div>
+</div>
+
+<script>
+    // Data: 30 Idioms
+    const idiomsData = [
+        { idiom: "land yourself in sth", def: "To get into a difficult situation through your own actions.", sentence: "He really _______ when he lied to the police about the accident.", speakQ: "Tell me about a time you landed yourself in trouble. What happened?" },
+        { idiom: "bear fruit", def: "To produce good results after effort or time.", sentence: "After months of hard work, our marketing strategy finally began to _______.", speakQ: "Describe a project you worked on that eventually bore fruit." },
+        { idiom: "keep sb in check", def: "To control or limit someone's behavior to prevent problems.", sentence: "The manager needed to _______ the new employee who was breaking the rules.", speakQ: "Is it ever necessary to keep a friend 'in check'? Give an example." },
+        { idiom: "live beyond your means", def: "To spend more money than you earn.", sentence: "If you keep buying expensive cars on credit, you will end up _______.", speakQ: "Why do you think so many people live beyond their means today?" },
+        { idiom: "money is no object", def: "Cost is not important when making a decision.", sentence: "We want the best wedding venue possible; _______ for us.", speakQ: "If money were no object, where would you travel tomorrow?" },
+        { idiom: "come out in sth", def: "To develop a skin condition like a rash suddenly.", sentence: "I ate some strawberries and immediately _______ a terrible rash.", speakQ: "Have you ever come out in a rash or allergy? What caused it?" },
+        { idiom: "off-color", def: "Slightly rude, inappropriate, or feeling slightly ill.", sentence: "His joke was a bit _______; not everyone found it funny.", speakQ: "Where do you draw the line between funny humor and 'off-color' humor?" },
+        { idiom: "go downhill", def: "To gradually become worse in quality or condition.", sentence: "Once the lead singer left, the band's popularity started to _______.", speakQ: "Describe a skill or habit of yours that has gone downhill recently." },
+        { idiom: "cut out the middleman", def: "To deal directly with someone, removing an intermediary.", sentence: "We decided to _______ and buy the vegetables directly from the farmer.", speakQ: "What is a situation in life where you could cut out the middleman?" },
+        { idiom: "shore sth up", def: "To support or strengthen something weak or failing.", sentence: "The government tried to _______ the economy with new laws.", speakQ: "What is one area of your life that needs shoring up right now?" },
+        { idiom: "sb's face doesn't fit", def: "Someone is not accepted or welcome in a group.", sentence: "He left the club because he felt his _______; nobody liked him there.", speakQ: "Have you ever felt like your face didn't fit in a certain group? How did it feel?" },
+        { idiom: "make a name for yourself", def: "To become famous or well-known for achievements.", sentence: "She moved to Hollywood to _______ as an actress.", speakQ: "What does 'making a name for yourself' mean to you personally?" },
+        { idiom: "part of the furniture", def: "Someone present so long they are taken for granted.", sentence: "John has worked here for 20 years; he's practically _______.", speakQ: "Is being 'part of the furniture' at work a good thing or a bad thing?" },
+        { idiom: "on the mend", def: "Recovering from an illness or difficult situation.", sentence: "Don't worry about him, he is sick but he is _______.", speakQ: "What helps you most when you are 'on the mend' after a tough time?" },
+        { idiom: "at the end of your tether", def: "Completely exhausted and unable to cope anymore.", sentence: "After dealing with the crying baby all night, I was _______.", speakQ: "What are your warning signs that you are reaching the end of your tether?" },
+        { idiom: "play it cool", def: "To behave calmly to hide nervousness or strong feelings.", sentence: "Even though he was terrified, he tried to _______ during the interview.", speakQ: "When is it better to show your emotions rather than playing it cool?" },
+        { idiom: "wear off", def: "To gradually disappear or lose effectiveness.", sentence: "The painkillers started to _______ after about four hours.", speakQ: "Describe a time when the excitement of a new purchase wore off quickly." },
+        { idiom: "get a finger in every pie", def: "To be involved in many different activities.", sentence: "She's on three committees and runs two businesses; she really has _______.", speakQ: "Do you prefer to focus on one thing or get a finger in every pie?" },
+        { idiom: "the best thing since sliced bread", def: "Used to describe something excellent or very useful.", sentence: "This new app is _______; it saves me hours every day.", speakQ: "What is the 'best thing since sliced bread' that you have bought recently?" },
+        { idiom: "turn over a new leaf", def: "To start behaving in a better way; make a fresh start.", sentence: "After getting arrested, he promised to _______ and stay out of trouble.", speakQ: "Have you ever turned over a new leaf? What triggered the change?" },
+        { idiom: "by leaps and bounds", def: "Very quickly and with rapid, significant progress.", sentence: "Her English has improved _______ since she moved to London.", speakQ: "What skill have you improved by leaps and bounds recently?" },
+        { idiom: "cut sth out", def: "To stop doing or using something harmful.", sentence: "The doctor told him to _______ sugar if he wanted to lose weight.", speakQ: "Is there something you have cut out of your diet or lifestyle recently?" },
+        { idiom: "on the grapevine", def: "Information received through rumors, not official sources.", sentence: "I heard _______ that the company is going to close down soon.", speakQ: "How reliable is information you hear on the grapevine?" },
+        { idiom: "keep your feet on the ground", def: "To remain practical and realistic.", sentence: "Even though he won the lottery, he managed to _______.", speakQ: "Who helps you keep your feet on the ground when you get too excited?" },
+        { idiom: "take some doing", def: "To require considerable effort to achieve.", sentence: "Finishing this marathon in under 3 hours will _______.", speakQ: "What is a goal you have that will take some doing to achieve?" },
+        { idiom: "be in the doldrums", def: "To feel sad, lacking energy or enthusiasm.", sentence: "Ever since it started raining, I've been _______.", speakQ: "What do you do to get out of the doldrums when you feel low?" },
+        { idiom: "catch sb on the hop", def: "To surprise someone when they are not prepared.", sentence: "The difficult question _______; I didn't know how to answer.", speakQ: "Tell me about a time you were caught on the hop in a conversation." },
+        { idiom: "a roaring success", def: "Something that is extremely successful.", sentence: "The party was _______; everyone had a great time.", speakQ: "Describe an event in your life that was a roaring success." },
+        { idiom: "play sb off against sb", def: "To manipulate two people into competing for your advantage.", sentence: "The politician tried to _______ the two parties to gain more power.", speakQ: "Have you ever seen someone play people off against each other?" },
+        { idiom: "read between the lines", def: "To understand the hidden meaning behind words.", sentence: "His email sounded polite, but if you _______, he was actually very angry.", speakQ: "When is it important to read between the lines in communication?" }
+    ];
+
+    let currentStage = 0; // 0: Def, 1: Gap, 2: Speak
+    let currentIndex = 0;
+    let stageScores = [0, 0, 0]; // Track progress per stage
+
+    // DOM Elements
+    const mainContent = document.getElementById('mainContent');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const stageName = document.getElementById('stageName');
+    const tabs = document.querySelectorAll('.stage-tab');
+
+    function init() {
+        renderStage();
+    }
+
+    function switchStage(stageIndex) {
+        currentStage = stageIndex;
+        currentIndex = 0;
+        
+        // Update Tabs
+        tabs.forEach((tab, idx) => {
+            tab.classList.toggle('active', idx === stageIndex);
+        });
+
+        // Update Stage Name
+        const names = ["Definitions", "Gap Fill", "Speaking"];
+        stageName.textContent = `Stage ${stageIndex + 1}: ${names[stageIndex]}`;
+
+        renderStage();
+    }
+
+    function renderStage() {
+        const item = idiomsData[currentIndex];
+        mainContent.innerHTML = ''; // Clear content
+        nextBtn.disabled = true; // Disable next until interaction (except speaking)
+        
+        // Update Progress UI
+        const total = idiomsData.length;
+        const currentDisplay = currentIndex + 1;
+        progressText.textContent = `${currentDisplay} / ${total}`;
+        progressBar.style.width = `${(currentDisplay / total) * 100}%`;
+
+        // Render based on stage
+        if (currentStage === 0) renderDefinitions(item);
+        else if (currentStage === 1) renderGapFill(item);
+        else if (currentStage === 2) renderSpeaking(item);
+
+        // Nav Buttons State
+        prevBtn.disabled = currentIndex === 0;
+        if (currentStage === 2) nextBtn.disabled = false; // Speaking doesn't need answer to proceed
+        else nextBtn.textContent = currentIndex === idiomsData.length - 1 ? "Finish 🎉" : "Next →";
+    }
+
+    // ================= STAGE 1: DEFINITIONS =================
+    function renderDefinitions(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // Title
+        const title = document.createElement('div');
+        title.className = 'title-text';
+        title.textContent = item.idiom;
+        card.appendChild(title);
+
+        // Definition Box (The Question)
+        const defBox = document.createElement('div');
+        defBox.className = 'def-box';
+        defBox.textContent = "Which definition matches this idiom?";
+        card.appendChild(defBox);
+
+        // Options Grid
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        // Create 3 options (1 correct, 2 distractors)
+        // For simplicity in this demo, we generate distractors from other idioms randomly
+        let options = [item.def];
+        while(options.length < 3) {
+            let randomDef = idiomsData[Math.floor(Math.random() * idiomsData.length)].def;
+            if(!options.includes(randomDef)) options.push(randomDef);
+        }
+        // Shuffle options
+        options.sort(() => Math.random() - 0.5);
+
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkDefAnswer(btn, opt === item.def, grid);
+            grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+
+        // Feedback Area
+        const feedback = document.createElement('div');
+        feedback.id = 'feedback';
+        feedback.className = 'feedback-msg';
+        card.appendChild(feedback);
+
+        mainContent.appendChild(card);
+    }
+
+    function checkDefAnswer(btn, isCorrect, grid) {
+        // Disable all buttons
+        const buttons = grid.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+
+        const feedback = document.getElementById('feedback');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedback.textContent = "✅ Correct! Well done.";
+            feedback.className = "feedback-msg feedback-success";
+        } else {
+            btn.classList.add('incorrect');
+            // Highlight correct one
+            buttons.forEach(b => {
+                if(b.textContent === idiomsData[currentIndex].def) b.classList.add('correct');
+            });
+            feedback.textContent = "❌ Incorrect. The correct definition is highlighted.";
+            feedback.className = "feedback-msg feedback-error";
+        }
+        nextBtn.disabled = false;
+    }
+
+    // ================= STAGE 2: GAP FILL =================
+    function renderGapFill(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('div');
+        title.className = 'title-text';
+        title.textContent = "Complete the Sentence";
+        card.appendChild(title);
+
+        // Sentence with Gap
+        const sentenceBox = document.createElement('div');
+        sentenceBox.className = 'sentence-box';
+        // Replace _______ with span
+        sentenceBox.innerHTML = item.sentence.replace('_______', '<span class="gap" id="gapDisplay">_______</span>');
+        card.appendChild(sentenceBox);
+
+        // Help Button
+        const helpBtn = document.createElement('button');
+        helpBtn.className = 'help-btn';
+        helpBtn.innerHTML = "💡 Need Help?";
+        helpBtn.onclick = () => toggleHelp(item);
+        card.appendChild(helpBtn);
+
+        // Help Content (Hidden by default)
+        const helpContent = document.createElement('div');
+        helpContent.id = 'helpContent';
+        helpContent.className = 'help-content';
+        card.appendChild(helpContent);
+
+        // Options Grid
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        // Get 3 options (Correct + 2 random others)
+        let options = [item.idiom];
+        while(options.length < 3) {
+            let randomIdiom = idiomsData[Math.floor(Math.random() * idiomsData.length)].idiom;
+            if(!options.includes(randomIdiom)) options.push(randomIdiom);
+        }
+        options.sort(() => Math.random() - 0.5);
+
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => checkGapAnswer(btn, opt === item.idiom, item.idiom);
+            grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+
+        const feedback = document.createElement('div');
+        feedback.id = 'feedback';
+        feedback.className = 'feedback-msg';
+        card.appendChild(feedback);
+
+        mainContent.appendChild(card);
+    }
+
+    function toggleHelp(item) {
+        const helpDiv = document.getElementById('helpContent');
+        const gapSpan = document.getElementById('gapDisplay');
+        
+        if (helpDiv.style.display === 'block') {
+            helpDiv.style.display = 'none';
+            gapSpan.textContent = "_______";
+        } else {
+            helpDiv.style.display = 'block';
+            // Reveal first letter in the gap
+            gapSpan.textContent = item.idiom.charAt(0) + "...";
+            helpDiv.innerHTML = `<strong>Hint:</strong> The idiom starts with <strong>"${item.idiom.charAt(0)}"</strong>.<br><br><em>Definition: ${item.def}</em>`;
+        }
+    }
+
+    function checkGapAnswer(btn, isCorrect, correctIdiom) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+        const feedback = document.getElementById('feedback');
+        const gapSpan = document.getElementById('gapDisplay');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            gapSpan.textContent = correctIdiom;
+            gapSpan.style.borderBottomColor = "#00ffcc";
+            feedback.textContent = "✅ Perfect fit!";
+            feedback.className = "feedback-msg feedback-success";
+        } else {
+            btn.classList.add('incorrect');
+            buttons.forEach(b => {
+                if(b.textContent === correctIdiom) b.classList.add('correct');
+            });
+            feedback.textContent = "❌ That doesn't fit the context.";
+            feedback.className = "feedback-msg feedback-error";
+        }
+        nextBtn.disabled = false;
+    }
+
+    // ================= STAGE 3: SPEAKING =================
+    function renderSpeaking(item) {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const title = document.createElement('div');
+        title.className = 'title-text';
+        title.textContent = "Speaking Practice";
+        card.appendChild(title);
+
+        const promptBox = document.createElement('div');
+        promptBox.className = 'speaking-prompt';
+        promptBox.innerHTML = `
+            ${item.speakQ}
+            <span class="speaking-target">Target Idiom: "${item.idiom}"</span>
+        `;
+        card.appendChild(promptBox);
+
+        const tip = document.createElement('p');
+        tip.style.textAlign = 'center';
+        tip.style.color = '#aaa';
+        tip.style.fontSize = '0.9rem';
+        tip.textContent = "💡 Tip: Record yourself or speak out loud for 1 minute.";
+        card.appendChild(tip);
+
+        mainContent.appendChild(card);
+        
+        // In speaking stage, we enable Next immediately
+        nextBtn.disabled = false;
+    }
+
+    // ================= NAVIGATION =================
+    function nextItem() {
+        if (currentIndex < idiomsData.length - 1) {
+            currentIndex++;
+            renderStage();
+        } else {
+            alert("🎉 Congratulations! You have completed all stages!");
+            currentIndex = 0;
+            switchStage(0);
+        }
+    }
+
+    function prevItem() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderStage();
+        }
+    }
+
+    // Start App
+    init();
+
+</script>
+
+</body>
+</html>
